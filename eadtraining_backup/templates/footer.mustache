@@ -1,0 +1,108 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+    (… texto de licencia …)
+}}
+
+{{!
+    @template theme_eadtraining/footer
+}}
+
+<footer id="page-footer">
+    <style>
+        footer {
+            background: {{{footer_background_color}}};
+        }
+        footer * {
+            color: {{{footer_background_text_color}}};
+        }
+    </style>
+
+    <!-- ===================== -->
+    <!--  TU FOOTER PERSONAL   -->
+    <!-- ===================== -->
+
+    <div class="footer-custom-wrapper">
+
+        <!-- Redes Sociales Arriba -->
+        <div class="footer-social">
+            <ul class="social-networks spin-icon">
+                <li><a href="https://www.facebook.com/UNIVERSIDAdePANAMA/" class="icon-facebook" target="_blank" aria-label="Facebook"></a></li>
+                <li><a href="https://x.com/UNIVERSIDAD_PMA" class="icon-twitter" target="_blank" aria-label="Twitter"></a></li>
+                <li><a href="https://www.instagram.com/universidad_pma/" class="icon-instagram" target="_blank" aria-label="Instagram"></a></li>
+            </ul>
+        </div>
+
+<!-- Columns -->
+<div class="footer-columns">
+
+    <div class="footer-col">
+        <div class="footer-title-up">Universidad de Panamá</div>
+         <ul>
+            <li><a href="https://www.up.ac.pa/serviciosUp" target="_blank" rel="noopener noreferrer">Servicios UP</a></li>
+            <li><a href="https://aig.gob.pa/acercade/disclaimer/" target="_blank" rel="noopener noreferrer">Políticas de Privacidad</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-col">
+        <div class="footer-title">Enlaces útiles</div>
+        <ul>
+            <li><a href="https://www.youtube.com/channel/UCN7WZgiR9dozALzJ-JxjVJw" target="_blank" rel="noopener noreferrer">Youtube OPAC</a></li>
+            <li><a href="https://www.instagram.com/opac.up_vip/?hl=es" target="_blank" rel="noopener noreferrer">Instagram OPAC</a></li>
+            <li><a href="https://www.facebook.com/opacupvip/" target="_blank" rel="noopener noreferrer">Facebook OPAC</a></li>
+            <li><a href="https://x.com/opacupvip" target="_blank" rel="noopener noreferrer">Twiiter(X) OPAC</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-col">
+        <div class="footer-title">Servicios</div>
+        <ul>
+            <li><a href="https://panindex.up.ac.pa/" target="_blank" rel="noopener noreferrer">Sistema de Indexación Regional Panindex</a></li>
+            <li><a href="https://editorialdigital.up.ac.pa/index.php/edup" target="_blank" rel="noopener noreferrer">Editorial Digital UP</a></li>
+            <li><a href="https://revistas.up.ac.pa/" target="_blank" rel="noopener noreferrer">Portal de Revistas Científicas UP</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-col">
+        <div class="footer-title">Contacto</div>
+        <ul>
+            <li>Tel: +507 523-5329</li>
+             <li><a href="https://www.up.ac.pa/mapaUbicacion" target="_blank" rel="noopener noreferrer">Ubicación</a></li>
+            <li>Correo: publicaciones.cientificas.vip@up.ac.pa</li>
+        </ul>
+    </div>
+
+</div>
+
+
+    <!-- ========================== -->
+    <!--  ELEMENTOS OBLIGATORIOS    -->
+    <!-- ========================== -->
+
+    {{#footer_show_copywriter}}
+        <div class="footer-foot">
+            <div class="container">
+                <p class="text-center text-white">
+                    {{#str}}footer_copywriter,theme_eadtraining{{/str}}
+                    <a href="https://eduardokraus.com" target="_blank" class="text-white">Eduardo Kraus</a> -
+                    Powered by <a href="https://moodle.org" target="_blank" class="text-white">Moodle</a>
+                </p>
+            </div>
+        </div>
+    {{/footer_show_copywriter}}
+
+    {{#editing}}
+        <p class="text-center">
+            <a href="{{{config.wwwroot}}}/theme/eadtraining/quickstart/"
+               class="btn text-white">{{#str}}quickstart_title,theme_eadtraining{{/str}}</a>
+        </p>
+    {{/editing}}
+
+    <div class="footer-content-debugging footer-dark bg-dark text-light d-none">
+        <div class="container-fluid footer-dark-inner">
+            {{{ output.debug_footer_html }}}
+            {{{ output.standard_footer_html }}}
+        </div>
+    </div>
+</footer>
+<link rel="stylesheet" href="{{config.wwwroot}}/theme/eadtraining/footer.css">
+{{{ output.standard_end_of_body_html }}}

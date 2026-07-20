@@ -1,0 +1,127 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+    (... texto de licencia ...)
+}}
+
+{{!
+    @template theme_eadtraining/footer
+}}
+
+<footer id="page-footer" class="footer-revistas-up">
+    <div class="footer-container">
+        
+        <!-- Grid de 4 columnas -->
+        <div class="footer-grid">
+            
+            <!-- Columna 1: Bloque OJS/PKP (destacado en cyan) -->
+            <div class="footer-brand-block">
+                <h2>Platform &<br>workflow by</h2>
+                <div class="brand-logo">Moodle Pty Ltd.</div>
+                <p>Hecho en Panamá, Universidad de Panamá - OPAC. Desarrollado con tecnología de código abierto y gratuito de Moodle - Moodle partners.</p>
+            </div>
+            
+            <!-- Columna 2: Revistas UP -->
+            <div class="footer-column">
+                <h3>Revistas UP</h3>
+                <ul class="footer-links">
+                    <li class="footer-contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Provincia de Panamá<br>Bella Vista, Manuel E. Batista y Ave. José De Fábrega.</span>
+                    </li>
+                    <li class="footer-contact-item">
+                        <i class="fas fa-globe"></i>
+                        <a href="https://opac.up.ac.pa" target="_blank">opac.up.ac.pa</a>
+                    </li>
+                    <li class="footer-contact-item">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+5075235311">+507 523-5311</a>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Columna 3: Universidad de Panamá -->
+            <div class="footer-column">
+                <h3>Universidad de Panamá</h3>
+                <ul class="footer-links">
+                    <li>
+                        <i class="fas fa-arrow-right"></i>
+                        <a href="https://www.up.ac.pa/" target="_blank">Pagina Web</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-arrow-right"></i>
+                        <a href="https://vicinvestigacion.up.ac.pa/" target="_blank">Vicerrectoría de Investigación y Postgrado</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-arrow-right"></i>
+                        <a href="https://www.up.ac.pa/viceacademica" target="_blank">Vicerrectoría Académica</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-arrow-right"></i>
+                        <a href="https://sibiup.up.ac.pa/" target="_blank">Sistema de Bibliotecas de la Universidad de Panamá</a>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Columna 4: Servicios de Información -->
+            <div class="footer-column">
+                <h3>Servicios de Información</h3>
+                <ul class="footer-links">
+                    <li>
+                        <i class="fas fa-arrow-right"></i>
+                        <a href="https://panindex.up.ac.pa/" target="_blank">Panindex</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-arrow-right"></i>
+                        <a href="https://up-rid.up.ac.pa/" target="_blank">Repositorio Institucional Digital de la Universidad de Panamá</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-arrow-right"></i>
+                        <a href="http://regions.amelica.org/centroamerica/#/home" target="_blank">AmeliCA Centroamérica Colección Digital de Revistas Académicas Centroamérica</a>
+                    </li>
+                </ul>
+            </div>
+            
+        </div>
+        
+        <!-- Sección inferior: Contacto y Redes Sociales -->
+        <div class="footer-bottom-section">
+            <div class="footer-bottom-contact">
+                <span>Para más información para la publicación contactar al:</span>
+                <a href="https://wa.me/5076557256" target="_blank" class="contact-link">
+                    <i class="fab fa-whatsapp"></i> +507 6557-5256
+                </a>
+                <a href="tel:5235311" class="contact-link">
+                    <i class="fas fa-phone"></i> 523-5311
+                </a>
+                <a href="mailto:publicaciones.cientificas.vip@up.ac.pa" class="contact-link">
+                    <i class="fas fa-envelope"></i> publicaciones.cientificas.vip@up.ac.pa
+                </a>
+            </div>
+            
+            <div class="footer-social-icons">
+                <a href="https://x.com/opacupvip" target="_blank" aria-label="Twitter" class="social-icon">
+                    <i class="fa-brands fa-twitter"></i>
+                </a>
+                <a href="https://www.facebook.com/opacupvip/" target="_blank" aria-label="Facebook" class="social-icon">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="https://www.instagram.com/opac.up_vip/?hl=es" target="_blank" aria-label="Instagram" class="social-icon">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://www.youtube.com/channel/UCN7WZgiR9dozALzJ-JxjVJw" target="_blank" aria-label="YouTube" class="social-icon">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- Botón Scroll to Top -->
+    <button class="scroll-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Volver arriba">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+</footer>
+
+<link rel="stylesheet" href="{{config.wwwroot}}/theme/eadtraining/footer.css">
+{{{ output.standard_end_of_body_html }}}

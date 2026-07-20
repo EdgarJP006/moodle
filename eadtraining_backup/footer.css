@@ -1,0 +1,144 @@
+/* ============================
+      FOOTER PERSONALIZADO
+============================ */
+
+footer#page-footer {
+    margin-top: 40px !important;  /* ← separa el footer del contenido anterior */
+    background: #1a2a6c !important;
+    padding-top: 5%;
+    padding-bottom: 25px;
+    padding-left: 20px;
+    padding-right: 20px;
+    color: #fff !important;
+}
+
+footer#page-footer * {
+    color: #ffffff !important; /* Fuerza todo a blanco */
+}
+
+/* ----- CONTENEDOR GENERAL ----- */
+.footer-custom-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =====================
+      REDES SOCIALES
+===================== */
+
+.footer-social {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.footer-social ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.footer-social a {
+    font-size: 20px;
+    color: #ffffff !important;
+    transition: 0.3s ease;
+}
+
+.footer-social a:hover {
+    transform: scale(1.2);
+    opacity: 0.8;
+}
+
+/* =====================
+      COLUMNS
+===================== */
+
+.footer-columns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px; /* NO MUY SEPARADAS */
+}
+
+/* Columnas */
+.footer-col {
+    min-width: 0;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-col li {
+    margin: 6px 0;
+    color: #ffffff !important;
+}
+
+.footer-col a {
+    text-decoration: none;
+    color: #ffffff !important;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.footer-col a:hover {
+    opacity: 0.7;
+}
+
+/* Títulos */
+.footer-title,
+.footer-title-up {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #ffffff !important;
+}
+
+/* =====================
+      FOOTER COPY
+===================== */
+
+.footer-foot {
+    margin-top: 25px;
+    text-align: center;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.footer-foot p,
+.footer-foot a {
+    font-size: 13px;
+    color: #ffffff !important;
+}
+
+.footer-foot a:hover {
+    opacity: 0.7;
+}
+
+/* =====================
+      RESPONSIVE
+===================== */
+
+@media screen and (max-width: 900px) {
+    .footer-columns {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .footer-columns {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .footer-col {
+        text-align: center;
+    }
+
+    .footer-social ul {
+        gap: 10px;
+    }
+}

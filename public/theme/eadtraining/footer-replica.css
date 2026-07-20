@@ -1,0 +1,419 @@
+/* ====== FOOTER GENERAL ====== */
+footer {
+    background: linear-gradient(135deg, #02203A 0%, #001a2e 100%);
+    color: #ffffff;
+    padding-top: 60px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ====== LÍNEAS ANIMADAS DE FONDO ====== */
+.animated-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+.animated-lines .line {
+    position: absolute;
+    background: linear-gradient(90deg, transparent, #00C3FF, transparent);
+    animation: slide 8s infinite;
+}
+
+.animated-lines .line:nth-child(1) {
+    width: 100%;
+    height: 2px;
+    top: 10%;
+    animation-delay: 0s;
+}
+
+.animated-lines .line:nth-child(2) {
+    width: 100%;
+    height: 2px;
+    top: 25%;
+    animation-delay: 1s;
+}
+
+.animated-lines .line:nth-child(3) {
+    width: 100%;
+    height: 2px;
+    top: 40%;
+    animation-delay: 2s;
+}
+
+.animated-lines .line:nth-child(4) {
+    width: 100%;
+    height: 2px;
+    top: 55%;
+    animation-delay: 3s;
+}
+
+.animated-lines .line:nth-child(5) {
+    width: 100%;
+    height: 2px;
+    top: 70%;
+    animation-delay: 4s;
+}
+
+.animated-lines .line:nth-child(6) {
+    width: 100%;
+    height: 2px;
+    top: 85%;
+    animation-delay: 5s;
+}
+
+.animated-lines .line:nth-child(7) {
+    width: 100%;
+    height: 2px;
+    top: 95%;
+    animation-delay: 6s;
+}
+
+@keyframes slide {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* ====== CONTENEDOR PRINCIPAL ====== */
+.footer-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+/* ====== CONTENIDO DEL FOOTER ====== */
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding: 40px 0;
+}
+
+/* ====== SECCIÓN DE MARCA ====== */
+.brand-section {
+    background: linear-gradient(135deg, #01A9E8 0%, #0088b8 100%);
+    padding: 30px 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(1, 169, 232, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.brand-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 32px rgba(1, 169, 232, 0.3);
+}
+
+.brand-section h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 15px 0;
+    line-height: 1.3;
+    color: #ffffff;
+}
+
+.brand-section .logo {
+    font-size: 24px;
+    font-weight: 900;
+    color: #ffffff;
+    margin: 15px 0;
+    letter-spacing: 2px;
+}
+
+.brand-section p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.95);
+    margin: 0;
+}
+
+/* ====== SECCIONES DEL FOOTER ====== */
+.footer-section {
+    position: relative;
+}
+
+.footer-section h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 20px 0;
+    color: #ffffff;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.footer-section h3::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, #00C3FF, #01A9E8);
+    border-radius: 2px;
+}
+
+/* ====== INFORMACIÓN DE CONTACTO ====== */
+.contact-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.contact-info i {
+    color: #00C3FF;
+    margin-top: 2px;
+    flex-shrink: 0;
+    font-size: 16px;
+}
+
+.contact-info span {
+    color: #d6eaff;
+}
+
+.contact-info a {
+    color: #d6eaff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-info a:hover {
+    color: #00C3FF;
+}
+
+/* ====== LISTAS ====== */
+.footer-section ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-section li {
+    margin: 12px 0;
+}
+
+.footer-section a {
+    color: #d6eaff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.footer-section a i {
+    color: #00C3FF;
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.footer-section a:hover {
+    color: #00C3FF;
+    padding-left: 5px;
+}
+
+.footer-section a:hover i {
+    transform: translateX(3px);
+}
+
+/* ====== PARTE INFERIOR DEL FOOTER ====== */
+.footer-bottom {
+    border-top: 1px solid rgba(0, 195, 255, 0.2);
+    padding: 30px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.footer-bottom-contact {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-bottom-contact span {
+    font-size: 14px;
+    color: #d6eaff;
+    white-space: nowrap;
+}
+
+.footer-bottom-contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #d6eaff;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.footer-bottom-contact a:hover {
+    background: rgba(0, 195, 255, 0.1);
+    color: #00C3FF;
+}
+
+.footer-bottom-contact i {
+    font-size: 16px;
+}
+
+/* ====== REDES SOCIALES ====== */
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #00C3FF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    background: #00C3FF;
+    color: #02203A;
+    border-color: #00C3FF;
+    transform: translateY(-3px);
+}
+
+/* ====== BOTÓN SCROLL TO TOP ====== */
+.scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #00C3FF, #01A9E8);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 195, 255, 0.3);
+    z-index: 999;
+}
+
+.scroll-top.show {
+    display: flex;
+}
+
+.scroll-top:hover {
+    background: linear-gradient(135deg, #01A9E8, #0088b8);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 195, 255, 0.4);
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 1200px) {
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    footer {
+        padding-top: 40px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .brand-section {
+        padding: 25px 20px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-bottom-contact {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .footer-bottom-contact span {
+        width: 100%;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+
+    .scroll-top {
+        bottom: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-container {
+        padding: 0 3%;
+    }
+
+    .footer-content {
+        gap: 20px;
+    }
+
+    .footer-section h3 {
+        font-size: 16px;
+    }
+
+    .footer-bottom-contact {
+        gap: 10px;
+    }
+
+    .footer-bottom-contact a {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+
+    .social-links {
+        gap: 10px;
+    }
+
+    .social-links a {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+}

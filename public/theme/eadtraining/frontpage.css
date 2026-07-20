@@ -1,0 +1,409 @@
+/* Contenedor del slider */
+
+#pfc-slider-wrapper {
+  position: relative;
+  width: 100%;
+  z-index: 1;                    /* ✅ CAMBIAR: de 1000 a 1 (navbar debe estar por encima) */
+  margin-top: 0;                 /* ✅ CAMBIAR: de 70px a 0 */
+  padding-top: 70px;             /* ✅ NUEVO: usar padding en lugar de margin */
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+#pfc-slider-wrapper.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#pfc-slider-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Fix: centrar verticalmente el botón de login en la navbar (Acceder) */
+.navbar.fixed-top .usermenu .login.btn {
+    display: inline-flex;
+    align-items: center;
+    height: 100%; /* ocupar toda la altura de la navbar para que quede centrado */
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0; /* eliminar márgenes que puedan desalinearlo */
+}
+.pfc-slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 6;
+  overflow: hidden;
+  max-height: 600px;
+  background: #fff;
+  z-index: 1;                    /* ✅ CAMBIAR: de 1000 a 1 */
+}
+
+.pfc-slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  pointer-events: none;
+  display: none;
+}
+
+.pfc-slide.active {
+  opacity: 1;
+  z-index: 2;
+  pointer-events: auto;
+  display: block;
+}
+
+.pfc-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.pfc-banner-search {
+  position: absolute;
+  bottom: 17%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  max-width: 400px;
+  z-index: 10;                   /* ✅ CAMBIAR: de 2000 a 10 (relativo al slider) */
+}
+
+.centered-search-form .input-group {
+  display: flex;
+  width: 100%;
+}
+
+.centered-search-form .form-control {
+  border-radius: 20px 0 0 20px;
+  border: none;
+  padding: 7px 13px;
+  font-size: 0.9rem;
+  height: 38px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.centered-search-form .btn {
+  border-radius: 0 20px 20px 0;
+  background-color: #007bff;
+  border: none;
+  padding: 7px 12px;
+  height: 38px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  transition: background-color 0.3s;
+}
+
+.centered-search-form .btn:hover {
+  background-color: #0056b3;
+}
+
+.pfc-prev, .pfc-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  color: black;
+  border: 2px solid rgba(0,0,0,0.4);
+  border-radius: 50%;
+  font-size: 2.2rem;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;                   /* ✅ CAMBIAR: de 3000 a 20 (relativo al slider) */
+  transition: all 0.3s ease;
+}
+
+.pfc-prev:hover, .pfc-next:hover {
+  border-color: black;
+  color: #fff;
+  background-color: rgba(0,0,0,0.8);
+}
+
+.pfc-prev { left: 20px; }
+.pfc-next { right: 20px; }
+
+@media (max-width: 992px) {
+  .pfc-slider { aspect-ratio: 16 / 8; max-height: 450px; }
+  .pfc-banner-search { width: 70%; bottom: calc(8% + 3px); }
+  .pfc-prev, .pfc-next { font-size: 1.8rem; width: 40px; height: 40px; }
+}
+
+@media (max-width: 768px) {
+  .pfc-slider { aspect-ratio: 16 / 9; max-height: 350px; }
+  .pfc-banner-search { width: 80%; bottom: calc(10% + 3px); }
+  .centered-search-form .form-control { font-size: 0.85rem; height: 34px; }
+  .centered-search-form .btn { height: 34px; }
+  .pfc-prev, .pfc-next { font-size: 1.4rem; width: 35px; height: 35px; }
+}
+
+@media (max-width: 480px) {
+  .pfc-slider { aspect-ratio: 16 / 10; max-height: 280px; }
+  .pfc-banner-search { width: 85%; bottom: calc(12% + 3px); }
+  .centered-search-form .form-control { font-size: 0.8rem; height: 32px; }
+  .centered-search-form .btn { height: 32px; }
+  .pfc-prev, .pfc-next { font-size: 1.2rem; width: 30px; height: 30px; }
+}
+
+.pfc-prev:hover, .pfc-next:hover {
+  border-color: black;
+  color: #fff;
+  background-color: rgba(0,0,0,0.8);
+}
+
+.pfc-prev { left: 20px; }
+.pfc-next { right: 20px; }
+
+@media (max-width: 992px) {
+  .pfc-slider { aspect-ratio: 16 / 8; max-height: 450px; }
+  .pfc-banner-search { width: 70%; bottom: calc(8% + 3px); }
+  .pfc-prev, .pfc-next { font-size: 1.8rem; width: 40px; height: 40px; }
+}
+
+@media (max-width: 768px) {
+  .pfc-slider { aspect-ratio: 16 / 9; max-height: 350px; }
+  .pfc-banner-search { width: 80%; bottom: calc(10% + 3px); }
+  .centered-search-form .form-control { font-size: 0.85rem; height: 34px; }
+  .centered-search-form .btn { height: 34px; }
+  .pfc-prev, .pfc-next { font-size: 1.4rem; width: 35px; height: 35px; }
+}
+
+@media (max-width: 480px) {
+  .pfc-slider { aspect-ratio: 16 / 10; max-height: 280px; }
+  .pfc-banner-search { width: 85%; bottom: calc(12% + 3px); }
+  .centered-search-form .form-control { font-size: 0.8rem; height: 32px; }
+  .centered-search-form .btn { height: 32px; }
+  .pfc-prev, .pfc-next { font-size: 1.2rem; width: 30px; height: 30px; }
+}
+
+/* ============================ */
+/*           BOTONES            */
+/* ============================ */
+/* Contenedor centrado y responsivo */
+.botones-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin: 60px auto;
+    max-width: 1200px;
+    padding: 0 20px;
+}
+
+/* Estilo general de los botones */
+.boton-box {
+    position: relative;
+    overflow: hidden;
+    padding: 18px 40px;
+    border: 3px solid #050B82;
+    color: #050B82;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 260px;
+    min-height: 60px;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Hover elegante */
+.boton-box:hover {
+    background-color: #050B82;
+    color: white;
+    transform: translateY(-6px);
+    box-shadow: 0px 10px 25px rgba(5, 11, 130, 0.35);
+}
+
+/* Efecto brillo premium */
+.boton-box::before {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -150%;
+    width: 200%;
+    height: 300%;
+    background: rgba(255, 255, 255, 0.18);
+    transform: rotate(30deg);
+    transition: all 0.6s ease;
+}
+
+/* Brillo cruzando el botón */
+.boton-box:hover::before {
+    left: 130%;
+    top: 130%;
+}
+
+/* Responsivo para pantallas pequeñas */
+@media (max-width: 480px) {
+    .boton-box {
+        min-width: 100%;
+        font-size: 16px;
+        padding: 16px;
+    }
+}
+
+/* Oculto y desplazado antes de aparecer */
+.scroll-animate {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Cuando entra al viewport */
+.scroll-animate.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================ */
+/*        SOBRE NOSOTROS         */
+/* ============================ */
+
+.sobre-nosotros-section {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px; /* ← Antes 60px, ahora menos separación */
+    background: transparent;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.sobre-nosotros-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===========================
+   TITULO
+=========================== */
+.sobre-nosotros-section h1 {
+    text-align: center;
+    font-size: 2.3rem;
+    font-weight: 800;
+    margin-bottom: 30px; /* Un poco menos que antes */
+    color: #1d2d50;
+}
+
+/* ===========================
+   GRID PRINCIPAL
+=========================== */
+.sobre-nosotros-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px; /* Ligera reducción del espacio interno */
+    align-items: center;
+}
+
+/* ===========================
+   LISTA DE TEXTO
+=========================== */
+.sobre-nosotros-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sobre-nosotros-list li {
+    font-size: 1.1rem;
+    margin-bottom: 12px; /* Menos espacio entre textos */
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    color: #333;
+}
+
+/* ===========================
+   TARJETA / CONTENEDOR DE IMAGEN CON EFECTO
+=========================== */
+.sobre-nosotros-image-wrapper {
+    background: linear-gradient(135deg, rgba(0,123,255,0.15), rgba(100,150,255,0.2));
+    padding: 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.4s ease;
+}
+
+/* Glow elegante al pasar el mouse */
+.sobre-nosotros-image-wrapper:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 18px rgba(0,123,255,0.65), 0 0 30px rgba(100,150,255,0.4);
+    transition: 0.3s ease;
+}
+
+/* Imagen */
+.sobre-nosotros-image-wrapper img {
+    width: 100%;
+    border-radius: 14px;
+    display: block;
+}
+
+/* ===========================
+        RESPONSIVO
+=========================== */
+@media (max-width: 900px) {
+    .sobre-nosotros-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .sobre-nosotros-list li {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .sobre-nosotros-section h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Reducir espacio superior e inferior de Sobre Nosotros */
+.sobre-nosotros-section {
+    margin-top: 0 !important;       /* espacio arriba */
+    padding-top: 10px !important;   /* un poco de espacio interno arriba */
+    margin-bottom: 0 !important;    /* espacio abajo */
+    padding-bottom: 10px !important; /* un poco de espacio interno abajo */
+}
+
+
+/* ===========================
+Separacion de seccion con frontpage
+=========================== */
+
+/* Quitar separación (margin y padding) arriba y abajo de la sección patrocinador */
+#info-patrocinador {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* Quitar espacio del contenedor principal del frontpage */
+#page-site-index .moodle-content,
+#page-site-index #region-main,
+#page-site-index .frontpage-section {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+* {
+    text-align: justify;
+}

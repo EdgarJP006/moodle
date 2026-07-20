@@ -1,0 +1,116 @@
+.steps-section {
+    width: 100%;
+    padding: 20px 10px;
+    background: transparent; /* fondo de la sección transparente */
+    text-align: center;
+}
+
+.steps-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.steps-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #0a2342;
+    margin-bottom: 8px;
+}
+
+.steps-subtitle {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+/* GRID RESPONSIVO */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+/* TARJETAS – AHORA BLANCAS */
+.step-card {
+    background: #ffffff; /* blanco sólido */
+    border-radius: 14px;
+    padding: 25px 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 250px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
+}
+
+/* HOVER – levitación + brillo */
+.step-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 0 25px rgba(10,35,66,0.55);
+    filter: brightness(1.08);
+}
+
+/* NÚMERO CIRCULAR */
+.step-number {
+    width: 55px;
+    height: 55px;
+    background: #0a2342;
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: bold;
+    border-radius: 50%;
+    margin: 0 auto 15px auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* TITULOS Y TEXTOS */
+.step-card h4 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #0a2342;
+}
+
+.step-card p {
+    color: #444;
+    font-size: 0.95rem;
+    flex-grow: 1;
+}
+
+/* ANIMACIÓN FADE-UP */
+.fade-up {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ANIMACIÓN FLOTANTE CONTINUA */
+@keyframes cardFloat {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+}
+
+.animate-float {
+    animation: cardFloat 4.5s ease-in-out infinite;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    .steps-title { font-size: 1.8rem; }
+    .step-card { min-height: 220px; }
+}
+
+* {
+    text-align: justify;
+}

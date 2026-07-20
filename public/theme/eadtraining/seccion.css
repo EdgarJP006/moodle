@@ -1,0 +1,444 @@
+/* ===========================
+    SECCIÓN PATROCINADORES
+=========================== */
+.patrocinadores-section {
+    width: 100%;
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 60px 20px;
+    background: transparent;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+/* Aparece con animación */
+.patrocinadores-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* TÍTULO */
+.patrocinadores-section h1 {
+    text-align: center;
+    font-size: 2.3rem;
+    font-weight: 800;
+    margin-bottom: 50px;
+    color: #1d2d50;
+    line-height: 1.2;
+}
+
+/* GRID PRINCIPAL */
+.patrocinadores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 4%; /* ↑ espacio entre columnas de 3-4% */
+    align-items: center;
+}
+
+/* TEXTO */
+.patrocinadores-text ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.patrocinadores-text li {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+.patrocinadores-text li:hover {
+    color: #0d47a1;
+}
+
+/* Imagen con estilo blur y glow */
+.patrocinadores-image {
+    background: linear-gradient(135deg, rgba(0,123,255,0.15), rgba(100,150,255,0.2));
+    padding: 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.patrocinadores-image:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 0 20px rgba(0,123,255,0.65), 0 0 35px rgba(100,150,255,0.4);
+}
+
+.patrocinadores-image img {
+    width: 100%;
+    border-radius: 14px;
+    display: block;
+}
+
+/* LOGOS */
+.patrocinadores-logos {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+}
+
+.patrocinadores-logos img {
+    width: 110px;
+    height: auto;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.15));
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.patrocinadores-logos img:hover {
+    transform: translateY(-6px) scale(1.05);
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.25));
+}
+
+/* ===========================
+        RESPONSIVO
+=========================== */
+@media (max-width: 900px) {
+    .patrocinadores-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px; /* espacio menor en móviles */
+    }
+
+    .patrocinadores-text li {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .patrocinadores-section h1 {
+        font-size: 1.8rem;
+    }
+
+    .patrocinadores-logos img {
+        width: 90px;
+    }
+}
+
+/* ===========================
+  ANIMACIÓN SLIDE-UP PARA TODOS LOS HIJOS
+=========================== */
+.patrocinadores-section .patrocinadores-grid,
+.patrocinadores-section .patrocinadores-text,
+.patrocinadores-section .patrocinadores-logos,
+.patrocinadores-section h1 {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Cuando la sección es visible, todos los hijos aparecen */
+.patrocinadores-section.visible h1,
+.patrocinadores-section.visible .patrocinadores-grid,
+.patrocinadores-section.visible .patrocinadores-text,
+.patrocinadores-section.visible .patrocinadores-logos {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ===========================
+        Preguntas Frecuentes
+=========================== */
+.faq-section .animate-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+}
+
+.faq-section .animate-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===========================
+   PREGUNTAS FRECUENTES
+=========================== */
+.faq-section {
+    margin-top: 4%; /* separación superior */
+    padding-top: 0;
+    margin-bottom: 0;
+    padding-left: 0;
+}
+
+/* Animación inicial de aparición */
+.faq-section .animate-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+}
+
+/* Aparece con slide-up */
+.faq-section .animate-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Estilo de cada pregunta dentro del accordion */
+.faq-section .accordion-button {
+    transition: all 0.4s ease; /* transición suave al hover */
+    color: #333;
+    font-weight: 500;
+}
+
+/* Efecto hover similar al de patrocinadores */
+.faq-section .accordion-button:hover {
+    color: #0d47a1; /* azul intenso */
+    text-shadow: 0 0 8px rgba(13, 71, 161, 0.6); /* sutil glow */
+    background-color: rgba(13, 71, 161, 0.05); /* ligero fondo para resaltar */
+}
+
+/* Icono de pregunta dentro del botón */
+.faq-section .accordion-button svg {
+    transition: all 0.4s ease;
+}
+
+.faq-section .accordion-button:hover svg {
+    fill: #0d47a1;
+    filter: drop-shadow(0 0 6px rgba(13, 71, 161, 0.6));
+}
+
+.faq-section h2 {
+    color: #1d2d50;      /* mismo color que patrocinadores */
+    font-size: 2.3rem;   /* tamaño igual al título de patrocinadores */
+    font-weight: 800;    /* mismo grosor */
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* ==========================
+      SECCIÓN TESTIMONIOS
+========================== */
+
+/* ======== TÍTULO ======== */
+.floating-title {
+    text-align: center;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #0A2342;
+    margin: 0;
+    padding: 10px 0 25px 0;
+}
+
+/* ======== CONTENEDOR ======== */
+.floating-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+    padding: 0 10px 20px 10px;
+    margin: 0 0 50px 0;  /* ← Espacio de 50px debajo para separar de la siguiente sección */
+}
+
+/* ======== TARJETA ======== */
+.floating-card {
+    background: #fff;
+    border-radius: 20px;
+    width: 300px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ======== IMAGEN (centrada) ======== */
+.floating-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    display: block;
+    margin: 20px auto;
+}
+
+/* ======== NOMBRE Y ROL ======== */
+.floating-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-top: 10px;
+    color: #0A2342;
+}
+
+.floating-role {
+    font-size: 0.95rem;
+    opacity: 0.7;
+}
+
+/* ======== EFECTO HOVER ======== */
+.floating-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 0 25px rgba(10, 35, 66, 0.55);
+}
+
+/* ======== ANIMACIÓN FLOTANTE ======== */
+@keyframes cardFloat {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+}
+
+.animate-float {
+    animation: cardFloat 4.5s ease-in-out infinite;
+}
+
+
+/* ==========================
+         PRECIOS
+========================== */
+
+.pricing-section {
+  padding: 60px 20px;
+  font-family: "Poppins", sans-serif;
+  display: none; /* Activa esto para ocultarlo */
+}
+
+/* ======= CONTENEDOR ======= */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ======= TÍTULO ======= */
+.section-title {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-title h2 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  color: #0A2342;
+}
+
+.section-title p {
+  font-size: 1rem;
+  color: #555;
+}
+
+/* ======= FILA DE TARJETAS ======= */
+.pricing-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+/* ======= TARJETA ======= */
+.pricing-card {
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 25px;
+  flex: 1 1 calc(33.333% - 25px);
+  max-width: calc(33.333% - 25px);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  /* 🔥 TODAS LAS CARTAS MANTIENEN LA MISMA ALTURA */
+  min-height: 470px;
+}
+
+.pricing-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* ======= ICONO ======= */
+.card-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.card-icon svg {
+  width: 50px;
+  height: 50px;
+  color: #0A2342;
+}
+
+.card-header h3 {
+  margin-top: 10px;
+  font-size: 1.4rem;
+  color: #0A2342;
+}
+
+/* ======= CONTENIDO ======= */
+.card-content {
+  flex: 1; /* Todas las tarjetas crecen igual */
+  display: flex;
+  flex-direction: column;
+}
+
+.card-content h3 {
+  font-size: 1.8rem;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.card-content p {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* ======= BOTÓN ======= */
+.btn-primary {
+  display: block;
+  text-align: center;
+  background: #0A2342;
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-bottom: 20px;
+  transition: background 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #073062;
+}
+
+/* ======= LISTA ======= */
+.card-content ul {
+  padding-left: 18px;
+  margin: 0;
+  color: #444;
+}
+
+.card-content ul li {
+  margin-bottom: 10px;
+}
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 991px) {
+  .pricing-card {
+    flex: 1 1 calc(50% - 25px);
+    max-width: calc(50% - 25px);
+  }
+}
+
+@media (max-width: 600px) {
+  .pricing-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+.floating-name,
+.floating-text {
+    text-align: center !important;
+}
+
+* {
+    text-align: justify;
+}
